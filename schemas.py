@@ -10,7 +10,6 @@ class EmpleadoSchema(ma.SQLAlchemyAutoSchema):
         model = Empleado
         load_instance = True
     
-    # Forzamos que el ID siempre se llame idEmpleado en el JSON
+    # Aseguramos que el nombre del campo sea idEmpleado para Angular
     idEmpleado = fields.Integer(attribute="idEmpleado", dump_only=True, data_key="idEmpleado")
-    # Forzamos que el sueldo sea Float para evitar errores de serialización Decimal
     sueldo = fields.Float()
